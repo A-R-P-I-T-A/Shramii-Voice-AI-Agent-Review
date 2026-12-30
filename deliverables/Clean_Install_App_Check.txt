@@ -1,0 +1,1 @@
+Fresh venv and empty databases: app HTTP 200; admin auth verified; 10 appointments, 3 technicians, 4 waiting customers. Real calling disabled.

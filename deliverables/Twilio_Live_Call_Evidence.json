@@ -1,0 +1,21 @@
+{
+  "voice_enabled": true,
+  "callbacks": [
+    {
+      "route": "/status/[visit]/[turn]",
+      "http": 200,
+      "call_status": "completed",
+      "duration_seconds": "29",
+      "speech_received": false,
+      "keypad_received": false
+    },
+    {
+      "route": "/voice/[visit]/[turn]",
+      "http": 200,
+      "call_status": "in-progress",
+      "duration_seconds": "",
+      "speech_received": true,
+      "keypad_received": false
+    }
+  ]
+}

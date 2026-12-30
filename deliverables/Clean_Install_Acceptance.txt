@@ -1,0 +1,38 @@
+[SIMULATED] Customer 1 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+invalid Invalid key. Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+[SIMULATED] Customer 2 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+unanswered No answer recorded. Booking retained.
+[SIMULATED] Customer 3 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+missing Could you tell me whatΓÇÖs wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm.
+handoff Thanks for letting me know. IΓÇÖll ask our team to check another time with you.
+[SIMULATED] Customer 4 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+clarify Would 1 pm, 3 pm or 5 pm work for you tomorrow?
+[SIMULATED] Customer 10 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+missing Could you tell me whatΓÇÖs wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm.
+full That time is taken. Would one of these work for you? 15:00, 17:00 IST
+[SIMULATED] Customer 6 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+missing Could you tell me whatΓÇÖs wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm.
+urgent Stop using the appliance. If there is immediate danger, evacuate and call emergency services. Emergency handoff simulated.
+[SIMULATED] Customer 7 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+handoff That information is unavailable. A human will review your question.
+[SIMULATED] Customer 8 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+stop Opt-out recorded. No further calls.
+Skipped. No contact permitted.
+[SIMULATED] Customer 10 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+missing Could you tell me whatΓÇÖs wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm.
+full That time is taken. Would one of these work for you? 15:00, 17:00 IST
+missing Could you tell me whatΓÇÖs wrong with the appliance and a landmark near your home?
+[SIMULATED] Customer 9 | Press 1 to confirm tomorrowΓÇÖs visit, 2 to cancel, 3 to reschedule.
+cancelled IΓÇÖve cancelled your visit for tomorrow.
+Duplicate rejected
+Anu 2026-12-31 9 Demo 1 pending
+Anu 2026-12-31 11 Demo 4 pending
+Anu 2026-12-31 13 Demo 7 pending
+Anu 2026-12-31 15 Demo 10 pending
+Dev 2026-12-31 9 Demo 2 pending
+Dev 2026-12-31 11 Demo 5 pending
+Dev 2026-12-31 13 Demo 8 pending
+Ria 2026-12-31 9 Demo 3 pending
+Ria 2026-12-31 11 Demo 6 pending
+Ria 2026-12-31 13 Demo 11 confirmed
+8 cases passed plus standby and duplicate checks

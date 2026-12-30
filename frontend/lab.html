@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shramii · Operations</title><link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/lab.css"><script defer src="/lab.js"></script></head><body>
+<header><div class="wrap bar"><strong><i>↗</i> Shramii</strong><a href="/">Calling desk</a><button id="reset">Reset lab</button></div></header>
+<main class="wrap"><div class="bar"><h1>Operations lab</h1><b id="clock"></b></div>
+<p>Separate mock workspace · Operator view with simulated identities · No external delivery</p>
+<div id="outcome" role="status">Loading records…</div>
+<div class="layout"><section>
+<article><h2>Incoming request</h2><p>Use Demo 1 with 0000000001 and washer-A. Demo 15 owns fridge-A and has no visit.</p>
+<form id="incoming"><label>Simulated caller number<input name="phone" value="0000000001" maxlength="16"></label><label>Customer name<input name="name" value="Demo 1"></label>
+<label>Purchased model<input name="product" value="washer-A"></label>
+<label>Intent<select name="intent"><option value="5">5 · Enquire</option><option value="1">1 · Confirm / accept hold</option><option value="2">2 · Cancel / decline hold</option><option value="3">3 · Move</option><option value="4">4 · New visit</option></select></label>
+<label>Requested hour<select name="hour"><option>9</option><option>11</option><option>13</option><option>15</option><option>17</option></select></label>
+<label>Message or hazard<input name="message" maxlength="250" placeholder="e.g. Burning smell"></label>
+<label class="check"><input type="checkbox" name="approved"> Customer approves change</label><label class="check"><input type="checkbox" name="reject"> Reject identity match</label><button class="primary">Run request</button></form></article>
+<article><h2>Staff actions</h2><p id="hint"></p><form id="staffForm">
+<label>Simulated role<select name="actor"><option>manager</option><option>Anu</option><option>Dev</option><option>Ria</option><option>Mira</option><option>Ravi</option><option>Asha</option><option>Joy</option></select></label>
+<label>Action<select name="action"><option value="advance">Advance time</option><option value="fail">Toggle delivery failure</option><option value="leave">Report unavailability</option><option value="support">Open ticket</option><option value="claim">Claim ticket</option><option value="resolve">Resolve ticket</option><option value="ack">Acknowledge alert</option><option value="approve">Approve cancellation</option><option value="retain">Keep unresolved</option></select></label>
+<label><span id="target">Minutes</span><input name="target" type="number" min="1" max="2880" required value="30"></label>
+<label>Reason / resolution<input name="reason" maxlength="180" placeholder="Required for decisions"></label><button class="primary">Apply action</button></form></article>
+<article><h2>Support and safety</h2><div id="alerts"></div><div id="tickets"></div><details><summary>Request history · MongoDB</summary><pre id="history"></pre></details></article></section>
+<section><article><h2>Visit roster</h2><div id="visits"></div><div id="staff"></div></article><article><h2>Reserved offers</h2><p>Holds expire after 30 simulated minutes. Times below are minutes since midnight today.</p><div id="offers"></div><div id="queue"></div></article></section></div>
+<article><h2>Simulated notifications</h2><div id="delivery"></div></article><article><h2>Decision history</h2><div id="audit"></div></article></main></body></html>

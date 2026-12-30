@@ -1,0 +1,36 @@
+anonymous customer PASS 200
+admin login shell PASS 200
+unauthenticated admin records PASS 401
+unauthenticated admin mutations PASS 401
+unauthenticated test PASS 401
+no .env route PASS 404
+no direct query route PASS 404
+no upload route PASS 404
+no trace leak PASS 404
+cross-origin booking PASS 403
+script in username PASS 409
+admin role PASS 409
+edit price PASS 409
+fake payment PASS 409
+negative quantity PASS 409
+coupon redemption PASS 409
+nonphoto upload PASS 409
+negative hour PASS 409
+invalid hours float PASS 409
+duplicate JSON field PASS 400
+normal booking PASS 200
+same booking replay PASS 200
+same booking replay PASS 200
+legitimate reply PASS 200
+ID change from other browser PASS 403
+overt AI injection PASS 200
+static javascript PASS 200
+admin login PASS 200
+authorized admin records PASS 200
+incorrect admin password PASS 401
+incorrect admin password PASS 401
+incorrect admin password PASS 401
+incorrect admin password PASS 401
+incorrect admin password PASS 401
+brute force throttled PASS 429
+ALL HTTP SECURITY CHECKS PASSED

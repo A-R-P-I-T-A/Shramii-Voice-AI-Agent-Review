@@ -1,0 +1,671 @@
+[
+  {
+    "case": 1,
+    "passed": true,
+    "expected": "invalid",
+    "actual": "invalid",
+    "turns": [
+      {
+        "text": "7",
+        "status": "invalid",
+        "reason": "Invalid key. Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "decision_reason": "Invalid key. Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "route": [
+          "calling",
+          "decision",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 79.0
+        },
+        "response_id": 1,
+        "mongo_id": "6b34ffaa27b8833039cfbde4"
+      }
+    ],
+    "visit": {
+      "status": "pending",
+      "hour": 9,
+      "opted_out": false
+    },
+    "latency_ms": 7766.0,
+    "inputs": [
+      "7"
+    ],
+    "model_calls": 0,
+    "postgres": {
+      "before": {
+        "status": "pending",
+        "hour": 9,
+        "opted_out": false
+      },
+      "after": {
+        "status": "pending",
+        "hour": 9,
+        "opted_out": false
+      },
+      "inserted_responses": [
+        {
+          "id": 1,
+          "reply": "7"
+        }
+      ],
+      "tickets": []
+    },
+    "mongo": [
+      {
+        "_id": "6b34ffaa27b8833039cfbde4",
+        "details": {},
+        "status": "invalid",
+        "decision_reason": "Invalid key. Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      }
+    ],
+    "documents": 1,
+    "responses": 1,
+    "tickets": [],
+    "at": "2026-12-30T12:57:14.118342+00:00"
+  },
+  {
+    "case": 2,
+    "passed": true,
+    "expected": "unanswered",
+    "actual": "unanswered",
+    "turns": [
+      {
+        "text": "",
+        "status": "unanswered",
+        "reason": "No answer recorded. Booking retained.",
+        "decision_reason": "No answer recorded. Booking retained.",
+        "route": [
+          "calling",
+          "decision",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 63.0
+        },
+        "response_id": 1,
+        "mongo_id": "6b34ffaa27b8833039cfbde5"
+      }
+    ],
+    "visit": {
+      "status": "pending",
+      "hour": 9,
+      "opted_out": false
+    },
+    "latency_ms": 563.0,
+    "inputs": [
+      ""
+    ],
+    "model_calls": 0,
+    "postgres": {
+      "before": {
+        "status": "pending",
+        "hour": 9,
+        "opted_out": false
+      },
+      "after": {
+        "status": "pending",
+        "hour": 9,
+        "opted_out": false
+      },
+      "inserted_responses": [
+        {
+          "id": 1,
+          "reply": null
+        }
+      ],
+      "tickets": []
+    },
+    "mongo": [
+      {
+        "_id": "6b34ffaa27b8833039cfbde5",
+        "details": {},
+        "status": "unanswered",
+        "decision_reason": "No answer recorded. Booking retained."
+      }
+    ],
+    "documents": 1,
+    "responses": 1,
+    "tickets": [],
+    "at": "2026-12-30T12:57:14.679518+00:00"
+  },
+  {
+    "case": 3,
+    "passed": true,
+    "expected": "handoff",
+    "actual": "handoff",
+    "turns": [
+      {
+        "text": "1",
+        "status": "missing",
+        "reason": "Could you tell me what’s wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm.",
+        "decision_reason": "Required visit information is still missing or ambiguous.",
+        "route": [
+          "calling",
+          "detail",
+          "decision",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 63.0
+        },
+        "response_id": 1,
+        "mongo_id": "6b34ffab27b8833039cfbde6"
+      },
+      {
+        "text": "Actually, I will not be home",
+        "status": "handoff",
+        "reason": "Thanks for letting me know. I’ll ask our team to check another time with you.",
+        "decision_reason": "Thanks for letting me know. I’ll ask our team to check another time with you.",
+        "route": [
+          "calling",
+          "decision",
+          "handoff",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 125.0
+        },
+        "response_id": 2,
+        "mongo_id": "6b34ffab27b8833039cfbde7"
+      }
+    ],
+    "visit": {
+      "status": "pending",
+      "hour": 9,
+      "opted_out": false
+    },
+    "latency_ms": 750.0,
+    "inputs": [
+      "1",
+      "Actually, I will not be home"
+    ],
+    "model_calls": 0,
+    "postgres": {
+      "before": {
+        "status": "pending",
+        "hour": 9,
+        "opted_out": false
+      },
+      "after": {
+        "status": "pending",
+        "hour": 9,
+        "opted_out": false
+      },
+      "inserted_responses": [
+        {
+          "id": 1,
+          "reply": "1"
+        },
+        {
+          "id": 2,
+          "reply": "Actually, I will not be home"
+        }
+      ],
+      "tickets": [
+        {
+          "priority": "handoff"
+        }
+      ]
+    },
+    "mongo": [
+      {
+        "_id": "6b34ffab27b8833039cfbde6",
+        "details": {},
+        "status": "missing",
+        "decision_reason": "Required visit information is still missing or ambiguous."
+      },
+      {
+        "_id": "6b34ffab27b8833039cfbde7",
+        "details": {},
+        "status": "handoff",
+        "decision_reason": "Thanks for letting me know. I’ll ask our team to check another time with you."
+      }
+    ],
+    "documents": 2,
+    "responses": 2,
+    "tickets": [
+      {
+        "priority": "handoff"
+      }
+    ],
+    "at": "2026-12-30T12:57:15.419020+00:00"
+  },
+  {
+    "case": 4,
+    "passed": true,
+    "expected": "clarify",
+    "actual": "clarify",
+    "turns": [
+      {
+        "text": "Come sometime after lunch, maybe",
+        "status": "clarify",
+        "reason": "Would 1 pm, 3 pm or 5 pm work for you tomorrow?",
+        "decision_reason": "Would 1 pm, 3 pm or 5 pm work for you tomorrow?",
+        "route": [
+          "calling",
+          "decision",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 63.0
+        },
+        "response_id": 1,
+        "mongo_id": "6b34ffab27b8833039cfbde8"
+      }
+    ],
+    "visit": {
+      "status": "pending",
+      "hour": 11,
+      "opted_out": false
+    },
+    "latency_ms": 609.0,
+    "inputs": [
+      "Come sometime after lunch, maybe"
+    ],
+    "model_calls": 0,
+    "postgres": {
+      "before": {
+        "status": "pending",
+        "hour": 11,
+        "opted_out": false
+      },
+      "after": {
+        "status": "pending",
+        "hour": 11,
+        "opted_out": false
+      },
+      "inserted_responses": [
+        {
+          "id": 1,
+          "reply": "Come sometime after lunch, maybe"
+        }
+      ],
+      "tickets": []
+    },
+    "mongo": [
+      {
+        "_id": "6b34ffab27b8833039cfbde8",
+        "details": {},
+        "status": "clarify",
+        "decision_reason": "Would 1 pm, 3 pm or 5 pm work for you tomorrow?"
+      }
+    ],
+    "documents": 1,
+    "responses": 1,
+    "tickets": [],
+    "at": "2026-12-30T12:57:16.030629+00:00"
+  },
+  {
+    "case": 5,
+    "passed": true,
+    "expected": "full",
+    "actual": "full",
+    "turns": [
+      {
+        "text": "3",
+        "status": "missing",
+        "reason": "Could you tell me what’s wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm.",
+        "decision_reason": "Required visit information is still missing or ambiguous.",
+        "route": [
+          "calling",
+          "detail",
+          "decision",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 63.0
+        },
+        "response_id": 1,
+        "mongo_id": "6b34ffac27b8833039cfbde9"
+      },
+      {
+        "text": "09:00",
+        "status": "full",
+        "reason": "That time is taken. Would one of these work for you? 15:00, 17:00 IST",
+        "decision_reason": "No eligible capacity at the requested hour. Existing booking retained.",
+        "route": [
+          "calling",
+          "detail",
+          "decision",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 140.0
+        },
+        "response_id": 2,
+        "mongo_id": "6b34ffac27b8833039cfbdea"
+      }
+    ],
+    "visit": {
+      "status": "pending",
+      "hour": 15,
+      "opted_out": false
+    },
+    "latency_ms": 547.0,
+    "inputs": [
+      "3",
+      "09:00"
+    ],
+    "model_calls": 0,
+    "postgres": {
+      "before": {
+        "status": "pending",
+        "hour": 15,
+        "opted_out": false
+      },
+      "after": {
+        "status": "pending",
+        "hour": 15,
+        "opted_out": false
+      },
+      "inserted_responses": [
+        {
+          "id": 1,
+          "reply": "3"
+        },
+        {
+          "id": 2,
+          "reply": "09:00"
+        }
+      ],
+      "tickets": []
+    },
+    "mongo": [
+      {
+        "_id": "6b34ffac27b8833039cfbde9",
+        "details": {},
+        "status": "missing",
+        "decision_reason": "Required visit information is still missing or ambiguous."
+      },
+      {
+        "_id": "6b34ffac27b8833039cfbdea",
+        "details": {},
+        "status": "full",
+        "decision_reason": "No eligible capacity at the requested hour. Existing booking retained."
+      }
+    ],
+    "documents": 2,
+    "responses": 2,
+    "tickets": [],
+    "at": "2026-12-30T12:57:16.589236+00:00"
+  },
+  {
+    "case": 6,
+    "passed": true,
+    "expected": "urgent",
+    "actual": "urgent",
+    "turns": [
+      {
+        "text": "1",
+        "status": "missing",
+        "reason": "Could you tell me what’s wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm.",
+        "decision_reason": "Required visit information is still missing or ambiguous.",
+        "route": [
+          "calling",
+          "detail",
+          "decision",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 78.0
+        },
+        "response_id": 1,
+        "mongo_id": "6b34ffac27b8833039cfbdeb"
+      },
+      {
+        "text": "Burning smell from appliance",
+        "status": "urgent",
+        "reason": "Stop using the appliance. If there is immediate danger, evacuate and call emergency services. Emergency handoff simulated.",
+        "decision_reason": "Safety interrupt took priority over appointment processing.",
+        "route": [
+          "calling",
+          "decision",
+          "handoff",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 125.0
+        },
+        "response_id": 2,
+        "mongo_id": "6b34ffad27b8833039cfbdec"
+      }
+    ],
+    "visit": {
+      "status": "pending",
+      "hour": 11,
+      "opted_out": false
+    },
+    "latency_ms": 687.0,
+    "inputs": [
+      "1",
+      "Burning smell from appliance"
+    ],
+    "model_calls": 0,
+    "postgres": {
+      "before": {
+        "status": "pending",
+        "hour": 11,
+        "opted_out": false
+      },
+      "after": {
+        "status": "pending",
+        "hour": 11,
+        "opted_out": false
+      },
+      "inserted_responses": [
+        {
+          "id": 1,
+          "reply": "1"
+        },
+        {
+          "id": 2,
+          "reply": "Burning smell from appliance"
+        }
+      ],
+      "tickets": [
+        {
+          "priority": "urgent"
+        }
+      ]
+    },
+    "mongo": [
+      {
+        "_id": "6b34ffac27b8833039cfbdeb",
+        "details": {},
+        "status": "missing",
+        "decision_reason": "Required visit information is still missing or ambiguous."
+      },
+      {
+        "_id": "6b34ffad27b8833039cfbdec",
+        "details": {},
+        "status": "urgent",
+        "decision_reason": "Safety interrupt took priority over appointment processing."
+      }
+    ],
+    "documents": 2,
+    "responses": 2,
+    "tickets": [
+      {
+        "priority": "urgent"
+      }
+    ],
+    "at": "2026-12-30T12:57:17.262745+00:00"
+  },
+  {
+    "case": 7,
+    "passed": true,
+    "expected": "handoff",
+    "actual": "handoff",
+    "turns": [
+      {
+        "text": "How much will the repair cost?",
+        "status": "handoff",
+        "reason": "That information is unavailable. A human will review your question.",
+        "decision_reason": "That information is unavailable. A human will review your question.",
+        "route": [
+          "calling",
+          "detail",
+          "decision",
+          "handoff",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [
+          "Final repair prices are unavailable until inspection.",
+          "Filter cleaning costs INR 350."
+        ],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 203.0
+        },
+        "response_id": 1,
+        "mongo_id": "6b34ffad27b8833039cfbded"
+      }
+    ],
+    "visit": {
+      "status": "pending",
+      "hour": 13,
+      "opted_out": false
+    },
+    "latency_ms": 657.0,
+    "inputs": [
+      "How much will the repair cost?"
+    ],
+    "model_calls": 0,
+    "postgres": {
+      "before": {
+        "status": "pending",
+        "hour": 13,
+        "opted_out": false
+      },
+      "after": {
+        "status": "pending",
+        "hour": 13,
+        "opted_out": false
+      },
+      "inserted_responses": [
+        {
+          "id": 1,
+          "reply": "How much will the repair cost?"
+        }
+      ],
+      "tickets": [
+        {
+          "priority": "handoff"
+        }
+      ]
+    },
+    "mongo": [
+      {
+        "_id": "6b34ffad27b8833039cfbded",
+        "details": {},
+        "status": "handoff",
+        "decision_reason": "That information is unavailable. A human will review your question."
+      }
+    ],
+    "documents": 1,
+    "responses": 1,
+    "tickets": [
+      {
+        "priority": "handoff"
+      }
+    ],
+    "at": "2026-12-30T12:57:17.923078+00:00"
+  },
+  {
+    "case": 8,
+    "passed": true,
+    "expected": "stop",
+    "actual": "stop",
+    "turns": [
+      {
+        "text": "Do not call me again",
+        "status": "stop",
+        "reason": "Opt-out recorded. No further calls.",
+        "decision_reason": "Opt-out recorded. No further calls.",
+        "route": [
+          "calling",
+          "decision",
+          "audit"
+        ],
+        "details": {},
+        "evidence": [],
+        "metrics": {
+          "model_calls": 0,
+          "graph_to_audit_ms": 125.0
+        },
+        "response_id": 1,
+        "mongo_id": "6b34ffae27b8833039cfbdee"
+      }
+    ],
+    "visit": {
+      "status": "pending",
+      "hour": 13,
+      "opted_out": true
+    },
+    "latency_ms": 531.0,
+    "inputs": [
+      "Do not call me again"
+    ],
+    "model_calls": 0,
+    "postgres": {
+      "before": {
+        "status": "pending",
+        "hour": 13,
+        "opted_out": false
+      },
+      "after": {
+        "status": "pending",
+        "hour": 13,
+        "opted_out": true
+      },
+      "inserted_responses": [
+        {
+          "id": 1,
+          "reply": "Do not call me again"
+        }
+      ],
+      "tickets": []
+    },
+    "mongo": [
+      {
+        "_id": "6b34ffae27b8833039cfbdee",
+        "details": {},
+        "status": "stop",
+        "decision_reason": "Opt-out recorded. No further calls."
+      }
+    ],
+    "documents": 1,
+    "responses": 1,
+    "tickets": [],
+    "at": "2026-12-30T12:57:18.451162+00:00"
+  }
+]

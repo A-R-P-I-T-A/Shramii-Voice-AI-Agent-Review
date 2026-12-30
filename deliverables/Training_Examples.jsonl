@@ -1,0 +1,10 @@
+{"input":"Washer leaks near Red Gate at 9 am","output":{"problem":"Washer leaks","landmark":"Red Gate","slot":9,"flag":"normal"}}
+{"input":"मशीन बंद है, मंदिर के पास सुबह 11 बजे","output":{"problem":"मशीन बंद है","landmark":"मंदिर","slot":11,"flag":"normal"}}
+{"input":"No spin, beside Park at 1 pm","output":{"problem":"No spin","landmark":"Park","slot":13,"flag":"normal"}}
+{"input":"पानी टपकता है, स्कूल के पास दोपहर 3 बजे","output":{"problem":"पानी टपकता है","landmark":"स्कूल","slot":15,"flag":"normal"}}
+{"input":"Motor noisy near Bank at 5 pm","output":{"problem":"Motor noisy","landmark":"Bank","slot":17,"flag":"normal"}}
+{"input":"मशीन खराब है, लाल गेट के पास, सुबह 9 बजे","output":{"problem":"मशीन खराब है","landmark":"लाल गेट","slot":9,"flag":"normal"}}
+{"input":"Drum stuck near Library at 11 am","output":{"problem":"Drum stuck","landmark":"Library","slot":11,"flag":"normal"}}
+{"input":"लीक है, बाजार के पास दोपहर 1 बजे","output":{"problem":"लीक है","landmark":"बाजार","slot":13,"flag":"normal"}}
+{"input":"Washer rattles near Station at 3 pm","output":{"problem":"Washer rattles","landmark":"Station","slot":15,"flag":"normal"}}
+{"input":"मोटर बंद है, पुल के पास शाम 5 बजे","output":{"problem":"मोटर बंद है","landmark":"पुल","slot":17,"flag":"normal"}}

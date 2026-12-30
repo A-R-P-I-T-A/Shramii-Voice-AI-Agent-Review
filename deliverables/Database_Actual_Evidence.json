@@ -1,0 +1,232 @@
+{
+  "counts": {
+    "customers": 14,
+    "visits": 11,
+    "technicians": 3,
+    "waitlist": 4,
+    "call_responses": 16,
+    "final_schedule": 10
+  },
+  "schedule": [
+    {
+      "technician": "Anu",
+      "day": "2026-12-31",
+      "hour": 9,
+      "customer": "Demo 1",
+      "status": "pending"
+    },
+    {
+      "technician": "Anu",
+      "day": "2026-12-31",
+      "hour": 11,
+      "customer": "Demo 4",
+      "status": "pending"
+    },
+    {
+      "technician": "Anu",
+      "day": "2026-12-31",
+      "hour": 13,
+      "customer": "Demo 7",
+      "status": "pending"
+    },
+    {
+      "technician": "Anu",
+      "day": "2026-12-31",
+      "hour": 15,
+      "customer": "Demo 10",
+      "status": "pending"
+    },
+    {
+      "technician": "Dev",
+      "day": "2026-12-31",
+      "hour": 9,
+      "customer": "Demo 2",
+      "status": "pending"
+    },
+    {
+      "technician": "Dev",
+      "day": "2026-12-31",
+      "hour": 11,
+      "customer": "Demo 5",
+      "status": "pending"
+    },
+    {
+      "technician": "Dev",
+      "day": "2026-12-31",
+      "hour": 13,
+      "customer": "Demo 8",
+      "status": "pending"
+    },
+    {
+      "technician": "Ria",
+      "day": "2026-12-31",
+      "hour": 9,
+      "customer": "Demo 3",
+      "status": "pending"
+    },
+    {
+      "technician": "Ria",
+      "day": "2026-12-31",
+      "hour": 11,
+      "customer": "Demo 6",
+      "status": "pending"
+    },
+    {
+      "technician": "Ria",
+      "day": "2026-12-31",
+      "hour": 13,
+      "customer": "Demo 11",
+      "status": "confirmed"
+    }
+  ],
+  "sql_query": "SELECT t.name AS technician,v.day,v.hour,c.name AS customer,v.status\nFROM final_schedule v JOIN technicians t ON t.id=v.tech JOIN customers c ON c.id=v.customer\nWHERE v.day=service_day() ORDER BY t.id,v.hour;\n",
+  "index": {
+    "indexdef": "CREATE UNIQUE INDEX unique_block ON shramii_test.visits USING btree (tech, day, hour) WHERE (status <> 'cancelled'::text)"
+  },
+  "studio_active_index": {
+    "indexdef": "CREATE UNIQUE INDEX unique_active_visit_block ON test_security.visits USING btree (tech, day, hour) WHERE (status = ANY (ARRAY['pending'::text, 'confirmed'::text]))"
+  },
+  "duplicate": {
+    "sqlstate": "23505",
+    "result": "rejected",
+    "constraint": "unique_block"
+  },
+  "call_response_sample": [
+    {
+      "customer": 3,
+      "reply": "1"
+    },
+    {
+      "customer": 3,
+      "reply": "Actually, I will not be home"
+    }
+  ],
+  "standby_events": [
+    {
+      "customer": 11,
+      "tech": 3,
+      "hour": 13,
+      "event": "offer"
+    },
+    {
+      "customer": 11,
+      "tech": 3,
+      "hour": 13,
+      "event": "accepted"
+    }
+  ],
+  "mongo_query": "db.conversations.find({human:true},{customer:1,reason:1,transcript:1})",
+  "mongo_document_count": 15,
+  "human_escalated_cases": [
+    {
+      "customer": 3,
+      "transcript": [
+        {
+          "agent": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "customer": "1",
+          "agent": "Could you tell me what’s wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm."
+        },
+        {
+          "customer": "Actually, I will not be home",
+          "agent": "Thanks for letting me know. I’ll ask our team to check another time with you."
+        }
+      ],
+      "text": "Actually, I will not be home",
+      "details": {},
+      "status": "handoff",
+      "reason": "Thanks for letting me know. I’ll ask our team to check another time with you.",
+      "human": true,
+      "route": [
+        "calling",
+        "decision",
+        "handoff",
+        "audit"
+      ],
+      "decision_reason": "Thanks for letting me know. I’ll ask our team to check another time with you."
+    },
+    {
+      "customer": 6,
+      "transcript": [
+        {
+          "agent": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "customer": "1",
+          "agent": "Could you tell me what’s wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm."
+        },
+        {
+          "customer": "Burning smell from appliance",
+          "agent": "Stop using the appliance. If there is immediate danger, evacuate and call emergency services. Emergency handoff simulated."
+        }
+      ],
+      "text": "Burning smell from appliance",
+      "details": {},
+      "status": "urgent",
+      "reason": "Stop using the appliance. If there is immediate danger, evacuate and call emergency services. Emergency handoff simulated.",
+      "human": true,
+      "route": [
+        "calling",
+        "decision",
+        "handoff",
+        "audit"
+      ],
+      "decision_reason": "Safety interrupt took priority over appointment processing."
+    },
+    {
+      "customer": 7,
+      "transcript": [
+        {
+          "agent": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "customer": "How much will the repair cost?",
+          "agent": "That information is unavailable. A human will review your question."
+        }
+      ],
+      "text": "How much will the repair cost?",
+      "details": {},
+      "status": "handoff",
+      "reason": "That information is unavailable. A human will review your question.",
+      "human": true,
+      "route": [
+        "calling",
+        "detail",
+        "decision",
+        "handoff",
+        "audit"
+      ],
+      "decision_reason": "That information is unavailable. A human will review your question."
+    }
+  ],
+  "sample_document": {
+    "customer": 3,
+    "transcript": [
+      {
+        "agent": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "customer": "1",
+        "agent": "Could you tell me what’s wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm."
+      },
+      {
+        "customer": "Actually, I will not be home",
+        "agent": "Thanks for letting me know. I’ll ask our team to check another time with you."
+      }
+    ],
+    "text": "Actually, I will not be home",
+    "details": {},
+    "status": "handoff",
+    "reason": "Thanks for letting me know. I’ll ask our team to check another time with you.",
+    "human": true,
+    "route": [
+      "calling",
+      "decision",
+      "handoff",
+      "audit"
+    ],
+    "decision_reason": "Thanks for letting me know. I’ll ask our team to check another time with you."
+  },
+  "persistence_readback": "Independent fresh Python process reread identical SQL schedule and Mongo counts after first process exited."
+}

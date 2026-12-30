@@ -1,0 +1,149 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "confirmations": [
+    {
+      "sql": {
+        "customer": 1,
+        "tech": 1,
+        "day": "2026-12-31",
+        "hour": 9,
+        "status": "confirmed",
+        "details": {
+          "slot": 9,
+          "problem": "Washer leaking",
+          "landmark": "Blue Gate"
+        }
+      },
+      "mongo": {
+        "_id": "6b34eb857efc00618e6a8074",
+        "proposed_name": "",
+        "apply_address": false,
+        "new_address": "",
+        "await_address": false,
+        "inspection": false,
+        "customer": 1,
+        "transcript": [
+          {
+            "agent": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "customer": "1",
+            "agent": "Could you tell me what’s wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm."
+          },
+          {
+            "customer": "Washer leaking near Blue Gate at 9 am",
+            "agent": "Anu will visit tomorrow at 09:00 IST. Your appointment is confirmed."
+          }
+        ],
+        "text": "Washer leaking near Blue Gate at 9 am",
+        "action": "confirm",
+        "details": {
+          "problem": "Washer leaking",
+          "landmark": "Blue Gate",
+          "slot": 9
+        },
+        "status": "confirmed",
+        "reason": "Anu will visit tomorrow at 09:00 IST. Your appointment is confirmed.",
+        "evidence": [],
+        "human": false,
+        "hi": false,
+        "pending": "",
+        "route": [
+          "calling",
+          "detail",
+          "decision",
+          "audit"
+        ],
+        "intent": "details",
+        "metrics": {
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 193,
+            "output_tokens": 46,
+            "total_tokens": 239
+          },
+          "graph_to_audit_ms": 4766.0
+        },
+        "decision_reason": "Eligible technician and available block verified before commit.",
+        "response_id": 2,
+        "followup": "",
+        "mongo_id": ""
+      }
+    },
+    {
+      "sql": {
+        "customer": 2,
+        "tech": 2,
+        "day": "2026-12-31",
+        "hour": 9,
+        "status": "confirmed",
+        "details": {
+          "slot": 9,
+          "problem": "मशीन खराब है",
+          "landmark": "लाल गेट के पास"
+        }
+      },
+      "mongo": {
+        "_id": "6b34eb877efc00618e6a8076",
+        "proposed_name": "",
+        "apply_address": false,
+        "new_address": "",
+        "await_address": false,
+        "inspection": false,
+        "customer": 2,
+        "transcript": [
+          {
+            "agent": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "customer": "1",
+            "agent": "Could you tell me what’s wrong with the appliance, a landmark near your home and your preferred time? We visit at 9 am, 11 am, 1 pm, 3 pm or 5 pm."
+          },
+          {
+            "customer": "मशीन खराब है, लाल गेट के पास, सुबह 9 बजे",
+            "agent": "कल Dev 9:00 बजे आएँगे। समय पक्का हो गया है।"
+          }
+        ],
+        "text": "मशीन खराब है, लाल गेट के पास, सुबह 9 बजे",
+        "action": "confirm",
+        "details": {
+          "problem": "मशीन खराब है",
+          "landmark": "लाल गेट के पास",
+          "slot": 9
+        },
+        "status": "confirmed",
+        "reason": "कल Dev 9:00 बजे आएँगे। समय पक्का हो गया है।",
+        "evidence": [],
+        "human": false,
+        "hi": true,
+        "pending": "",
+        "route": [
+          "calling",
+          "detail",
+          "decision",
+          "audit"
+        ],
+        "intent": "details",
+        "metrics": {
+          "model_calls": 1,
+          "tokens": {
+            "input_tokens": 198,
+            "output_tokens": 50,
+            "total_tokens": 248
+          },
+          "graph_to_audit_ms": 1031.0
+        },
+        "decision_reason": "Eligible technician and available block verified before commit.",
+        "response_id": 4,
+        "followup": "",
+        "mongo_id": ""
+      }
+    }
+  ],
+  "faq": {
+    "answer": "The inspection fee is INR 249.",
+    "sources": [
+      "The inspection fee is INR 249."
+    ]
+  }
+}

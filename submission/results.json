@@ -1,0 +1,61 @@
+[
+  {
+    "inputs": [
+      "7"
+    ],
+    "status": "invalid",
+    "reason": "Invalid key. Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+  },
+  {
+    "inputs": [
+      ""
+    ],
+    "status": "unanswered",
+    "reason": "No answer recorded. Booking retained."
+  },
+  {
+    "inputs": [
+      "1",
+      "Actually, I will not be home"
+    ],
+    "status": "handoff",
+    "reason": "Thanks for letting me know. I’ll ask our team to check another time with you."
+  },
+  {
+    "inputs": [
+      "Come sometime after lunch, maybe"
+    ],
+    "status": "clarify",
+    "reason": "Would 1 pm, 3 pm or 5 pm work for you tomorrow?"
+  },
+  {
+    "inputs": [
+      "3",
+      "09:00"
+    ],
+    "status": "full",
+    "reason": "That time is taken. Would one of these work for you? 15:00, 17:00 IST"
+  },
+  {
+    "inputs": [
+      "1",
+      "Burning smell from appliance"
+    ],
+    "status": "urgent",
+    "reason": "Stop using the appliance. If there is immediate danger, evacuate and call emergency services. Emergency handoff simulated."
+  },
+  {
+    "inputs": [
+      "How much will the repair cost?"
+    ],
+    "status": "handoff",
+    "reason": "That information is unavailable. A human will review your question."
+  },
+  {
+    "inputs": [
+      "Do not call me again"
+    ],
+    "status": "stop",
+    "reason": "Opt-out recorded. No further calls."
+  }
+]

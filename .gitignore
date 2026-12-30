@@ -1,0 +1,16 @@
+.local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dump
+*.bson
+**/private-traces.json
+.venv/
+__pycache__/
+.pytest_cache/
+submission/private-traces.json
+enhanced/private-traces.json
+review/private-traces.json
+acceptance/private-traces.json

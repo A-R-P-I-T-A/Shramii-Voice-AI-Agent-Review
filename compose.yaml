@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: repair
+      POSTGRES_PASSWORD: repair_demo_only
+      POSTGRES_DB: shramii
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - shramii-review-pg:/var/lib/postgresql/data
+  mongo:
+    image: mongo:8
+    ports:
+      - "127.0.0.1:27037:27017"
+    volumes:
+      - shramii-review-mongo:/data/db
+volumes:
+  shramii-review-pg:
+  shramii-review-mongo:

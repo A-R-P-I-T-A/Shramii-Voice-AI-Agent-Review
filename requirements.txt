@@ -1,0 +1,8 @@
+langgraph>=1,<2
+langchain>=1,<2
+langchain-google-genai>=4,<5
+langsmith
+psycopg[binary]
+pymongo
+python-dotenv
+twilio>=9,<10
